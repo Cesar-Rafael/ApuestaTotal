@@ -1,26 +1,169 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Apuesta Total brand palette
+ * red  #E30613  ·  black #0A0A0B  ·  white #FFFFFF  ·  grays #71717A / #E4E4E7
+ */
 :root {
+  --radius: 0.75rem;
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0b;
+
+  --card: #ffffff;
+  --card-foreground: #0a0a0b;
+
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0b;
+
+  --primary: #e30613;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+
+  --accent: #fef2f2;
+  --accent-foreground: #e30613;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e7e7ea;
+  --input: #e4e4e7;
+  --ring: #e30613;
+
+  /* Surfaces */
+  --ink: #0a0a0b;
+  --ink-foreground: #fafafa;
+
+  /* Bet status semantics */
+  --won: #16a34a;
+  --won-soft: #dcfce7;
+  --lost: #dc2626;
+  --lost-soft: #fee2e2;
+  --pending: #d97706;
+  --pending-soft: #fef3c7;
+}
+
+.dark {
+  --background: #0a0a0b;
+  --foreground: #fafafa;
+
+  --card: #131316;
+  --card-foreground: #fafafa;
+
+  --popover: #131316;
+  --popover-foreground: #fafafa;
+
+  --primary: #f01928;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1f1f23;
+  --secondary-foreground: #fafafa;
+
+  --muted: #1f1f23;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #2a1416;
+  --accent-foreground: #f87171;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #f01928;
+
+  --ink: #131316;
+  --ink-foreground: #fafafa;
+
+  --won-soft: #08321c;
+  --lost-soft: #3a1414;
+  --pending-soft: #3a2a08;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  --color-won: var(--won);
+  --color-won-soft: var(--won-soft);
+  --color-lost: var(--lost);
+  --color-lost-soft: var(--lost-soft);
+  --color-pending: var(--pending);
+  --color-pending-soft: var(--pending-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Brand selection */
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Subtle grid + glow used on hero / headers */
+  .bg-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--foreground) 8%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Hide scrollbar for horizontal scrollers */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
