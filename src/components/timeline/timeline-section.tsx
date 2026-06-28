@@ -1,6 +1,6 @@
 import { CalendarDays, Layers, Trophy } from "lucide-react";
 
-import { fetchMatches } from "@/lib/api";
+import { getMatchesPayload } from "@/lib/data";
 import { leaguesOf } from "@/lib/timeline";
 import { MatchTimeline } from "@/components/timeline/match-timeline";
 
@@ -38,7 +38,7 @@ function Stat({
 }
 
 export async function TimelineSection() {
-  const { matches, date } = await fetchMatches();
+  const { matches, date } = getMatchesPayload();
   const leagues = leaguesOf(matches);
 
   return (

@@ -14,7 +14,12 @@ import type {
 const BETS_FILE = path.join(process.cwd(), "src", "data", "bets.json");
 
 function persistBets(bets: Bet[]): void {
-  fs.writeFileSync(BETS_FILE, JSON.stringify({ bets }, null, 2), "utf-8");
+  // Vercel filesystem is read-only; skip persist in production
+  try {
+    fs.writeFileSync(BETS_FILE, JSON.stringify({ bets }, null, 2), "utf-8");
+  } catch {
+    // no-op
+  }
 }
 
 const payload = matchesData as MatchesPayload;
